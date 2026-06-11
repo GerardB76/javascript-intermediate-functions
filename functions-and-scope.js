@@ -16,6 +16,15 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 
 // ---- Verwachte uitkomst: 6
 
+let cumLaudeCount = 0;
+
+for (let i = 0; i < grades.length; i++) {
+    if (grades[i] >= 8) {
+        cumLaudeCount++;
+    }
+}
+
+console.log(cumLaudeCount);
 
 /*  1b: Omschrijven tot een herbruikbare functie   */
 // Schrijf een functie genaamd cumLaude, die een array van cijfers verwacht (zoals grades) en het aantal Cum laude studenten teruggeeft. Gebruik hiervoor jouw antwoord van 1a.
@@ -27,7 +36,21 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 // cumLaude([6, 4, 5]) geeft 0
 // cumLaude([8, 9, 4, 6, 10]) geeft 3
 
+function cumLaude(gradesArray) {
+    let cumLaudeCount = 0;
 
+    for (let i = 0; i < gradesArray.length; i++) {
+        if (gradesArray[i] >= 8) {
+            cumLaudeCount++;
+        }
+    }
+
+    return cumLaudeCount;
+}
+
+console.log(cumLaude(grades));
+console.log(cumLaude([6, 4, 5]));
+console.log(cumLaude([8, 9, 4, 6, 10]));
 
 
 /* Opdracht  2: Gemiddeld cijfer */
@@ -42,6 +65,21 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 
 // ---- Verwachte uitkomst: 6.642857142857143
 
+// stap 1: variabele voor totaal maken
+// stap 2: met een for-loop door de array lopen
+// stap 3: elk cijfer optellen bij het totaal
+// stap 4: totaal delen door grades.lenght
+// stap 5: gemiddelde loggen
+
+let totalGrade = 0;
+
+for (let i = 0; i < grades.length; i++) {
+    totalGrade = totalGrade + grades[i];
+}
+
+const averageGrade = totalGrade / grades.length;
+
+console.log(averageGrade);
 
 /* 2b: Omschrijven tot een herbruikbare functie */
 // Schrijf een functie genaamd averageGrade, die een array van cijfers verwacht (zoals grades) en het gemiddelde cijfer teruggeeft. Gebruik hiervoor jouw antwoord van 2a.
@@ -53,12 +91,42 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 // averageGrade([6, 4, 5]) geeft 5
 // averageGrade([8, 9, 4, 6, 10]) geeft 7.4
 
+function averageGrade2(gradesArray) {
+    let totalGrade = 0;
+
+    for (let i = 0; i < gradesArray.length; i++) {
+        totalGrade = totalGrade + gradesArray[i];
+    }
+
+    const average = totalGrade / gradesArray.length;
+
+    return average;
+}
+
+console.log(averageGrade2(grades));
+console.log(averageGrade2([6, 4, 5]));
+console.log(averageGrade2([8, 9, 4, 6, 10]));
 
 /* 2c: Afronden op twee decimalen */
 // Zorg ervoor dat het gemiddelde cijfer dat wordt teruggegeven uit de functie netjes wordt afgerond op twee decimalen.
 // Tip: Google is your best friend!
 
+function averageGrade3(gradesArray) {
+    let totalGrade = 0;
 
+    for (let i = 0; i < gradesArray.length; i++) {
+        totalGrade = totalGrade + gradesArray[i];
+    }
+
+    const average = totalGrade / gradesArray.length;
+    const roundedAverage = Number(average.toFixed(2));
+
+    return roundedAverage;
+}
+
+console.log(averageGrade3(grades));
+console.log(averageGrade3([6, 4, 5]));
+console.log(averageGrade3([8, 9, 4, 6, 10]));
 
 
 /* Bonusopdracht: hoogste cijfer */
@@ -72,6 +140,22 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 
 // ---- Verwachte uitkomst: 9
 
+// Maak een variabele voor het hoogste cijfer.
+// Zet die eerst gelijk aan het eerste cijfer uit de array.
+// Loop met een for-loop door de array.
+// Check per cijfer: is dit cijfer hoger dan het huidige hoogste cijfer?
+// Zo ja, vervang het hoogste cijfer.
+// Log het hoogste cijfer in de terminal.
+
+let highestGrade = grades[0];
+
+for (let i = 0; i < grades.length; i++) {
+    if (grades[i] > highestGrade) {
+        highestGrade = grades[i];
+    }
+}
+
+console.log(highestGrade);
 
 /* 3b: Omschrijven tot een herbruikbare functie */
 // Schrijf een functie genaamd highestGrade, die een array van cijfers verwacht (zoals grades) en het hoogste cijfer teruggeeft. Gebruik hiervoor jouw antwoord van 3a.
@@ -82,3 +166,19 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 // highestGrade(grades) geeft 9
 // highestGrade([6, 4, 5]) geeft 6
 // highestGrade([8, 9, 4, 6, 10]) geeft 10
+
+function highestGrade2(gradesArray) {
+    let highest = gradesArray[0];
+
+    for (let i = 0; i < gradesArray.length; i++) {
+        if (gradesArray[i] > highest) {
+            highest = gradesArray[i];
+        }
+    }
+
+    return highest;
+}
+
+console.log(highestGrade2(grades));
+console.log(highestGrade2([6, 4, 5]));
+console.log(highestGrade2([8, 9, 4, 6, 10]));
